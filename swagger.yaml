@@ -1,0 +1,18 @@
+openapi: 3.0.0
+info:
+  title: Doctor On Call API
+  version: 1.0.0
+  description: API for managing doctor booking application
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  
