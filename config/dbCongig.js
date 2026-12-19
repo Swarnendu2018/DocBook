@@ -1,11 +1,15 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
+const logger = require("./logger");
 
+const connectDatabase = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
 
-mongoose.connect(process.env.mongodbStringUrl).then(()=>{
-    console.log('Database connected successfully');
-}).catch(err =>{
-    console.log(`Getting Error to connect database ${err}`);
-});
+    logger.info("MongoDB connected successfully");
+  } catch (error) {
+    logger.error(`MongoDB connection failed: ${error.message}`);
+    throw error;
+  }
+};
 
-
-module.exports = mongoose;
+module.exports = connectDatabase;
