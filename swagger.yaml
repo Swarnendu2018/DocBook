@@ -1,18 +1,180 @@
 openapi: 3.0.0
+
 info:
-  title: Doctor On Call API
+  title: DocBook Authentication API
   version: 1.0.0
-  description: API for managing doctor booking application
+  description: API documentation for DocBook user registration and login.
 
 servers:
   - url: http://localhost:3000
     description: Local development server
 
-components:
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+tags:
+  - name: Authentication
+    description: User registration and login APIs
 
-  
+paths:
+  /api/auth/register:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      description: Creates a new DocBook user account.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+
+      responses:
+        "201":
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterResponse"
+
+        "400":
+          description: Invalid request data
+
+        "409":
+          description: Email already registered
+
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login user
+      description: Authenticates a registered user and generates authentication credentials.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+
+        "400":
+          description: Missing email or password
+
+        "401":
+          description: Invalid email or password
+
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      required:
+        - name
+        - email
+        - password
+        - phone
+
+      properties:
+        name:
+          type: string
+          example: Rahul Sharma
+
+        email:
+          type: string
+          format: email
+          example: rahul@gmail.com
+
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: Rahul@12345
+
+        phone:
+          type: string
+          example: "9876543210"
+
+    RegisterResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+
+        message:
+          type: string
+          example: Registration successful
+
+        data:
+          $ref: "#/components/schemas/User"
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+
+      properties:
+        email:
+          type: string
+          format: email
+          example: rahul@gmail.com
+
+        password:
+          type: string
+          format: password
+          example: Rahul@12345
+
+    LoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+
+        message:
+          type: string
+          example: Login successful
+
+        data:
+          type: object
+          properties:
+            user:
+              $ref: "#/components/schemas/User"
+
+            accessToken:
+              type: string
+              example: access_token_here
+
+            refreshToken:
+              type: string
+              example: refresh_token_here
+
+            secretKey:
+              type: string
+              example: session_secret_here
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 675a12345678901234567890
+
+        name:
+          type: string
+          example: Rahul Sharma
+
+        email:
+          type: string
+          example: rahul@gmail.com
+
+        phone:
+          type: string
+          example: "9876543210"
