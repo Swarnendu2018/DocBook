@@ -1,16 +1,16 @@
-const jwt = require("jsonwebtoken");
-const crypto = require("crypto");
+const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 
 const generateAccessToken = (userId, sessionId) => {
   return jwt.sign(
     {
       userId,
       sessionId,
-      type: "access",
+      type: 'access',
     },
     process.env.JWT_ACCESS_SECRET,
     {
-      expiresIn: process.env.ACCESS_TOKEN_EXPIRY || "15m",
+      expiresIn: process.env.ACCESS_TOKEN_EXPIRY || '15m',
     },
   );
 };
@@ -20,17 +20,17 @@ const generateRefreshToken = (userId, sessionId) => {
     {
       userId,
       sessionId,
-      type: "refresh",
+      type: 'refresh',
     },
     process.env.JWT_REFRESH_SECRET,
     {
-      expiresIn: process.env.REFRESH_TOKEN_EXPIRY || "7d",
+      expiresIn: process.env.REFRESH_TOKEN_EXPIRY || '7d',
     },
   );
 };
 
 const generateSecretKey = () => {
-  return crypto.randomBytes(32).toString("hex");
+  return crypto.randomBytes(32).toString('hex');
 };
 
 const generateSessionId = () => {
@@ -38,7 +38,7 @@ const generateSessionId = () => {
 };
 
 const hashToken = (token) => {
-  return crypto.createHash("sha256").update(token).digest("hex");
+  return crypto.createHash('sha256').update(token).digest('hex');
 };
 
 module.exports = {

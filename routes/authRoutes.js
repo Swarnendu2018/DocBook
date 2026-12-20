@@ -1,6 +1,6 @@
-const express = require("express");
+const express = require('express');
 
-const AuthController = require("../controllers/authControllers");
+const AuthController = require('../controllers/authControllers');
 
 const router = express.Router();
 
@@ -46,7 +46,7 @@ const router = express.Router();
  *       409:
  *         description: Email already registered
  */
-router.post("/register", AuthController.register);
+router.post('/register', AuthController.register);
 
 /**
  * @swagger
@@ -102,6 +102,6 @@ router.post("/register", AuthController.register);
  *       401:
  *         description: Invalid email or password
  */
-router.post("/login", AuthController.login);
+router.post('/login', AuthController.login);
 
 module.exports = router;

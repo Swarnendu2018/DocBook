@@ -1,9 +1,9 @@
-const winston = require("winston");
+const winston = require('winston');
 const fs = require('node:fs');
 fs.mkdirSync('logs', { recursive: true });
 
 const logger = winston.createLogger({
-  level: process.env.NODE_ENV === "production" ? "info" : "debug",
+  level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
 
   format: winston.format.combine(
     winston.format.timestamp(),
@@ -15,12 +15,12 @@ const logger = winston.createLogger({
     new winston.transports.Console(),
 
     new winston.transports.File({
-      filename: "logs/error.log",
-      level: "error",
+      filename: 'logs/error.log',
+      level: 'error',
     }),
 
     new winston.transports.File({
-      filename: "logs/combined.log",
+      filename: 'logs/combined.log',
     }),
   ],
 });

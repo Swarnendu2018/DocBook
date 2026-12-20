@@ -1,7 +1,7 @@
-const bcrypt = require("bcryptjs");
-const User = require("../models/user.model");
-const { redisClient } = require("../config/redis");
-const logger = require("../config/logger");
+const bcrypt = require('bcryptjs');
+const User = require('../models/user.model');
+const { redisClient } = require('../config/redis');
+const logger = require('../config/logger');
 
 const {
   generateAccessToken,
@@ -9,7 +9,7 @@ const {
   generateSecretKey,
   generateSessionId,
   hashToken,
-} = require("../utils/token");
+} = require('../utils/token');
 
 class AuthService {
   static async register(userData) {
@@ -20,7 +20,7 @@ class AuthService {
     });
 
     if (existingUser) {
-      throw new Error("Email already registered");
+      throw new Error('Email already registered');
     }
 
     const saltRounds = Number(process.env.BCRYPT_SALT_ROUNDS || 12);
@@ -47,16 +47,16 @@ class AuthService {
   static async login(email, password) {
     const user = await User.findOne({
       email: email.toLowerCase(),
-    }).select("+password");
+    }).select('+password');
 
     if (!user) {
-      throw new Error("Invalid email or password");
+      throw new Error('Invalid email or password');
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
-      throw new Error("Invalid email or password");
+      throw new Error('Invalid email or password');
     }
 
     const sessionId = generateSessionId();

@@ -1,27 +1,27 @@
-const AuthService = require("../services/authService");
+const AuthService = require('../services/authService');
 
 class AuthController {
-  static register = async (req, res) => {
+  static async register(req, res) {
     const { name, email, password, phone } = req.body;
 
     if (!name || !email || !password || !phone) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required",
+        message: 'All fields are required',
       });
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid email address",
+        message: 'Invalid email address',
       });
     }
 
     if (password.length < 8) {
       return res.status(400).json({
         success: false,
-        message: "Password must contain at least 8 characters",
+        message: 'Password must contain at least 8 characters',
       });
     }
 
@@ -30,14 +30,14 @@ class AuthController {
 
       return res.status(201).json({
         success: true,
-        message: "Registration successful",
+        message: 'Registration successful',
         data: user,
       });
     } catch (error) {
       if (error.code === 11000) {
         return res.status(409).json({
           success: false,
-          message: "Email already registered",
+          message: 'Email already registered',
         });
       }
 
@@ -46,15 +46,15 @@ class AuthController {
         message: error.message,
       });
     }
-  };
+  }
 
-  static login = async (req, res) => {
+  static async login(req, res) {
     const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
         success: false,
-        message: "Email and password are required",
+        message: 'Email and password are required',
       });
     }
 
@@ -63,7 +63,7 @@ class AuthController {
 
       return res.status(200).json({
         success: true,
-        message: "Login successful",
+        message: 'Login successful',
         data: result,
       });
     } catch (error) {
@@ -72,7 +72,7 @@ class AuthController {
         message: error.message,
       });
     }
-  };
+  }
 }
 
 module.exports = AuthController;
